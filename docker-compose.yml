@@ -1,0 +1,30 @@
+services:
+
+  # container for PostgreSQL database
+  postgres: 
+    image: postgres:16-alpine
+    container_name: my_postgres
+
+    # settings are passed to the container through environment variables
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tasks
+    ports:
+      - "5432:5432"
+
+    # isolated storage for database data
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+    # command to check if PostgreSQL is ready to accept connections
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tasks"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+# Docker compose in general is a Docker tool that lets you easily start Docker containers and manage multi-container Docker applications. It uses a YAML file to define services, networks, and volumes for a Docker application, allowing you to run and configure multiple containers with a single command.

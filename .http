@@ -1,0 +1,111 @@
+# The basic request 
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+### the basic request
+GET {{baseUrl}}
+
+### Get all tasks
+# @name getAllTasks
+GET {{baseUrl}}/tasks
+
+### Get all tasks
+# @name getAllInProgress
+GET {{baseUrl}}/tasks?status=IN_PROGRESS
+
+### Get all with serach query
+# @name getAllWithSearch
+GET {{baseUrl}}/tasks?search=finish
+
+### Get all filtered by labels
+# @name getAllFilteredByLabels
+GET {{baseUrl}}/tasks?labels=unfinished
+
+### Get all sorted
+# @name getAllSorted
+GET {{baseUrl}}/tasks?sortBy=title&sortOrder=ASC
+
+### Get all tasks
+# @name getAllTasks
+GET {{baseUrl}}/tasks?limit=2&offset=1  
+
+### Get a task by id
+GET {{baseUrl}}/tasks/0904b3d8-4528-406c-bc4c-a174707079e1
+
+### Create new task
+# @name createTask
+POST {{baseUrl}}/tasks/create
+Content-Type: {{contentType}}
+
+{
+    "title": "New Title 2",
+    "description": "Complete the another course 2",
+    "status": "OPEN",
+    "userId": "94c6a78a-5ef8-4efa-a72e-7e267366fbd8",
+    "labels": [
+    {
+      "name": "unfinished"
+    },
+    {
+      "name": "unfinished"
+    }
+  ]
+}
+
+### Set the task id
+@taskId = {{ createTask.response.body.id }}
+
+### Update the task status
+PATCH {{baseUrl}}/tasks/1ee98610-c1a1-4486-8054-52932cf9cf8e
+Content-Type: {{contentType}}
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Update the task
+PATCH {{baseUrl}}/tasks/c668e57f-5099-4468-be15-4549c9f06ad4
+Content-Type: {{contentType}}
+
+{
+  "labels": [
+    {
+      "name": "urgent"
+    },
+    {
+      "name": "urgent"
+    }
+  ]
+}
+
+### Delete a task
+DELETE {{ baseUrl }}/tasks/216feeb4-94d4-4057-9d23-d9a1f2e2dd47
+
+### Validation error - status is incorrect
+POST {{baseUrl}}/tasks/create
+Content-Type: {{contentType}}
+
+{
+    "title": "Learn ReactNative",
+    "description": "Complete the ReactNative course",
+    "status": "XXX"
+}
+
+### Add specific labels to a task
+# @name addLabels
+POST {{ baseUrl }}/tasks/c668e57f-5099-4468-be15-4549c9f06ad4/labels
+Content-Type: {{contentType}}
+
+[
+  {"name": "urgent"},
+  {"name": "bug"}
+]
+
+### Remove specific labels from task
+# @name removeLabels
+DELETE {{baseUrl}}/tasks/c668e57f-5099-4468-be15-4549c9f06ad4/labels
+Content-Type: {{contentType}}
+
+["urgent", "bug"]
+
